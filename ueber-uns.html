@@ -33,20 +33,23 @@
 
   <section class="abschnitt">
     <h2>Wir sind Adrian und Mario</h2>
-    <div class="leute">
+    <div class="leute" id="leute">
       <article class="person">
-        <div class="bild" aria-hidden="true">AS</div>
-        <h3>Adrian Syfrig</h3>
-        <p>Adrian leitet zwei Teams in der Produktion und ist dipl. Prozesstechniker HF. Mit Takten und Kapazitäten kennt er sich aus, bisher allerdings für Kabel und Schaltschränke.</p>
-        <p>Im November 2024 lernte er zwei Wochen lang die Küche von Yucatán kennen. Von dort stammt auch die Cochinita Pibil auf unserer Karte.</p>
+        <div class="bild" id="bild-adrian"></div>
+        <h3>Adrian Syfrig, das Metronom</h3>
+        <p>Adrian leitet zwei Teams in der Produktion und ist dipl. Prozesstechniker HF. Andere zählen Schafe, er zählt Sekunden: Höchstens 28.6 dürfen es in der Mittagsspitze pro Taco sein. Bisher galt sein Takt für Kabel und Schaltschränke, die waren wenigstens nicht heiss.</p>
+        <p>Im November 2024 lernte er zwei Wochen lang die Küche von Yucatán kennen. Von dort stammt die Cochinita Pibil auf unserer Karte.</p>
+        <p><b>Unverzichtbar:</b> eine Stoppuhr.</p>
       </article>
       <article class="person">
-        <div class="bild" aria-hidden="true">MW</div>
-        <h3>Mario Wyss</h3>
-        <p>Mario ist Sales Manager und verkauft beruflich an Firmen. Er weiss, wie man Leute überzeugt, die wenig Zeit haben.</p>
-        <p>Vor der Eröffnung will er dreissig Betriebe rund um die Hardbrücke besuchen, mit Tacos im Gepäck.</p>
+        <div class="bild" id="bild-mario"></div>
+        <h3>Mario Wyss, das Messer</h3>
+        <p>Mario ist Maschineningenieur und Sales Manager. Er kann dir also ausrechnen, warum etwas schwingt, und es dir danach verkaufen. Seine Leidenschaft liegt aber in der Küche. Er liebt feines Essen, und bei einem Thema gibt es mit ihm keine Diskussion: Scharfe Messer sind Pflicht.</p>
+        <p>Vor der Eröffnung will er dreissig Betriebe rund um die Hardbrücke besuchen. Die Tacos kommen mit, das Messer bleibt in der Küche.</p>
+        <p><b>Unverzichtbar:</b> ein scharfes Messer. Was sonst.</p>
       </article>
     </div>
+    <p class="takt"><button class="knopf" id="takt">Takt starten</button> <span class="leise">Adrian gibt vor, Mario schneidet.</span></p>
   </section>
 
   <section class="abschnitt" style="padding-top:0">
@@ -85,6 +88,8 @@
   <div><a href="#kontakt">Kontakt</a></div>
 </footer>
 <script src="assets/config.js"></script>
+<script src="assets/taco.js"></script>
+<script src="assets/portraits.js"></script>
 <script>
 {
   const k = TAKTO.kontakt, $ = id => document.getElementById(id);

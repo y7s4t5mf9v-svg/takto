@@ -79,5 +79,5 @@
       <path d="M44 250Q44 242 52 242H748Q756 242 756 250L728 392Q726 404 713 404H87Q74 404 72 392Z" fill="url(#karton)"/>
       <path d="M44 250Q44 242 52 242H748Q756 242 756 250" fill="none" stroke="#fff" stroke-width="3"/></svg>`;
   }
-  root.Taco = { schale };
+  root.Taco = { schale, taco, defs };
 })(window);
