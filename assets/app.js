@@ -100,7 +100,7 @@
     $("danke-titel").textContent = `Bis um ${u(0)} Uhr${z.name.trim() ? ", " + z.name.trim() : ""}.`;
     $("danke-ablauf").innerHTML = [
       [u(-30), "Bis jetzt kannst du kostenlos verschieben."],
-      [u(-5), "Wir beginnen mit dem Pressen."],
+      [u(-5), "Wir pressen deine Tortillas."],
       [u(0), "Dein Slot beginnt. Deine Schale kommt ins Abholregal."],
       [u(15), "So lange warten deine Tacos auf dich."]
     ].map(([t, x]) => `<li><b>${t}</b><span>${x}</span></li>`).join("");
