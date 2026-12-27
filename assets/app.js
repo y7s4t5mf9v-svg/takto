@@ -141,10 +141,17 @@
   }
 
   /* Jede leere Schale bekommt einen anderen Gast, der bleibt, bis sie wieder gefüllt wird. */
+  /* Gemischt wie Karten: Alle fünf kommen einmal dran, bevor sich jemand wiederholt. */
+  let stapel = [], zuletztDa = -1;
   function einladen(m) {
     const da = z.menues.filter(x => x !== m && !x.length).map(x => x.gast);
-    const frei = Taco.GAESTE.findIndex((_, i) => !da.includes(i));
-    m.gast = frei < 0 ? 0 : frei;
+    const passt = g => !da.includes(g) && g !== zuletztDa;
+    if (!stapel.some(passt)) {
+      stapel = Taco.GAESTE.map((_, i) => i);
+      for (let i = stapel.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [stapel[i], stapel[j]] = [stapel[j], stapel[i]]; }
+    }
+    const i = Math.max(0, stapel.findIndex(passt));
+    m.gast = zuletztDa = stapel.splice(i, 1)[0];
   }
 
   function dazu(id) {
