@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<title>TAKTO: Tacos bestellen</title>
+<meta name="claude:search" content="Bestellseite für den geplanten Taco-Take-away TAKTO in Zürich. Man stellt drei Tacos zusammen, wählt einen Abholslot über Mittag und sieht den Zahlungsschritt als Prototyp. Weisse, klare Gestaltung mit gezeichneter Taco-Schale.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Frisch gepresste Tacos, bereit zur gewählten Zeit. Tacos wählen, Slot reservieren, abholen.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="kopf">
+  <a class="marke" href="index.html">TAKTO</a>
+  <nav aria-label="Hauptnavigation">
+    <a href="index.html" aria-current="page">Bestellen</a>
+    <a href="ueber-uns.html">Über uns</a>
+    <a href="ueber-uns.html#kontakt">Kontakt</a>
+  </nav>
+</header>
+
+<main>
+  <div class="titel">
+    <h1>Deine Mittagspause gehört dir.</h1>
+    <p>Drei Tacos, frisch gepresst und zur gewählten Zeit bereit. Abholen statt anstehen.</p>
+  </div>
+
+  <div class="bestellen">
+    <section class="buehne" aria-label="Deine Bestellung">
+      <div class="teller">
+        <div id="schale"></div>
+        <div class="etikett" aria-hidden="true"><span id="et-name"></span><span id="et-zeit"></span></div>
+      </div>
+      <div class="reiter" id="reiter"></div>
+      <div class="summe"><span id="summe-text"></span><strong id="summe-preis"></strong></div>
+    </section>
+
+    <div id="ablauf">
+      <section class="schritt" id="s1">
+        <div class="schritt-kopf"><span class="nr">1</span><h2 tabindex="-1">Welche Tacos?</h2><button class="aendern" data-zu="1">Ändern<span class="nur-vorlesen"> der Tacos</span></button></div>
+        <p class="kurz" id="k1"></p>
+        <div class="inhalt">
+          <div id="fuellungen"></div>
+          <p class="meldung" id="m1" role="status"></p>
+          <p class="leise">Salsa, Zwiebeln, Koriander und Limette sind dabei.</p>
+          <div class="extras">
+            <label class="haken"><input type="checkbox" id="koriander"> Ohne Koriander</label>
+            <label class="haken"><input type="checkbox" id="mehrweg"> Mehrwegschale statt Karton</label>
+          </div>
+          <div class="fuellung">
+            <div><h3>Gekühltes Getränk</h3><p>CHF 4.00, Auswahl bei der Abholung</p></div>
+            <div class="zaehler"><button id="g-minus" aria-label="Ein Getränk weniger">−</button><output id="g-zahl">0</output><button id="g-plus" aria-label="Ein Getränk mehr">+</button></div>
+          </div>
+          <p style="margin-top:24px"><button class="knopf breit" id="weiter1"></button></p>
+        </div>
+      </section>
+
+      <section class="schritt" id="s2">
+        <div class="schritt-kopf"><span class="nr">2</span><h2 tabindex="-1">Wann holst du ab?</h2><button class="aendern" data-zu="2">Ändern<span class="nur-vorlesen"> der Abholzeit</span></button></div>
+        <p class="kurz" id="k2"></p>
+        <div class="inhalt">
+          <div class="tage" id="tage" role="group" aria-label="Tag"></div>
+          <div id="zeiten"></div>
+          <p class="meldung" id="m2" role="status"></p>
+          <button class="knopf breit" id="weiter2">Weiter zum Bezahlen</button>
+        </div>
+      </section>
+
+      <section class="schritt" id="s3">
+        <div class="schritt-kopf"><span class="nr">3</span><h2 tabindex="-1">Bezahlen</h2></div>
+        <form class="inhalt" id="kasse" novalidate>
+          <div class="feld">
+            <label for="vorname">Vorname</label>
+            <input id="vorname" autocomplete="given-name" maxlength="20" aria-describedby="vorname-info">
+            <p id="vorname-info">Steht auf deiner Schale im Abholregal.</p>
+          </div>
+          <fieldset class="zahlart">
+            <legend>Zahlungsart</legend>
+            <label><input type="radio" name="zahlart" value="TWINT" checked> TWINT</label>
+            <label><input type="radio" name="zahlart" value="Karte"> Karte</label>
+          </fieldset>
+          <ul class="regeln">
+            <li>Bis 30 Minuten vorher verschiebst du deinen Slot kostenlos.</li>
+            <li>Deine Schale wartet 15 Minuten im Regal, danach entsorgen wir sie.</li>
+            <li>Wer nicht kommt, erhält kein Geld zurück. Die Tacos sind dann schon gemacht.</li>
+          </ul>
+          <button class="knopf breit" id="zahlen"></button>
+          <p class="hinweis">Prototyp: Es wird nichts bezahlt, bestellt oder übermittelt.</p>
+        </form>
+      </section>
+    </div>
+
+    <section class="danke" id="danke" hidden>
+      <h2 tabindex="-1" id="danke-titel"></h2>
+      <ol class="ablauf" id="danke-ablauf"></ol>
+      <p id="danke-text"></p>
+      <p class="hinweis">Das ist ein Prototyp. Es wurde nichts bezahlt und keine Bestellung ausgelöst.</p>
+      <p style="margin-top:26px"><button class="knopf" id="neu">Neue Bestellung</button></p>
+    </section>
+  </div>
+
+  <section class="team">
+    <div>
+      <h2>Ihr seid fünf oder mehr?</h2>
+      <p>Eine gemeinsame Bestellung bis 15 Uhr am Vortag genügt. Jemand holt ab, das ganze Team isst. Teams holen vor 12 oder nach 13 Uhr ab.</p>
+    </div>
+    <a class="knopf" href="ueber-uns.html#kontakt">Für das Team anfragen</a>
+  </section>
+</main>
+
+<footer class="fuss">
+  <div><strong>TAKTO</strong><p class="leise">Geplante Eröffnung: 10. Januar 2028. Diese Website ist ein Prototyp aus einer Modularbeit an der ZHAW. Freie Plätze in den Slots sind Beispieldaten.</p></div>
+  <div><strong>Öffnungszeiten</strong><p class="leise">Montag bis Freitag<br>11.30 bis 14.00 Uhr</p></div>
+  <div><a href="ueber-uns.html">Über uns</a><br><a href="ueber-uns.html#kontakt">Kontakt</a></div>
+</footer>
+<script src="assets/config.js"></script>
+<script src="assets/slots.js"></script>
+<script src="assets/taco.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
