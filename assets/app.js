@@ -28,8 +28,8 @@
     $("schalen").classList.toggle("mehrere", mehrere);
     $("schalen").innerHTML = z.menues.map((m, i) => {
       const teller = `<span class="teller">${Taco.schale(m, {
-        koriander: z.koriander, neu: i === z.aktiv ? neuerTaco : null, steigt: i === z.aktiv && geradeLeer,
-        titel: m.length ? "Schale mit " + inhalt(m) : "Leere Schale, dahinter ein Wrestler, der böse schaut"
+        koriander: z.koriander, neu: i === z.aktiv ? neuerTaco : null, steigt: i === z.aktiv && geradeLeer, gast: m.gast,
+        titel: m.length ? "Schale mit " + inhalt(m) : "Leere Schale, dahinter " + Taco.GAESTE[m.gast || 0].titel
       })}<span class="etikett" aria-hidden="true"><span>${wer}</span><span>${wann}</span></span></span>`;
       if (!mehrere) return teller;
       const art = waehlbar ? `button data-menue="${i}" aria-pressed="${i === z.aktiv}"` : "div";
@@ -54,7 +54,7 @@
       (n < cfg.maxMenues ? `<button class="dazu" data-plus>+ Weiteres Menü</button>` : "");
     $("fuer").hidden = n < 2;
     $("fuer").innerHTML = `<h3>Drei Tacos für Menü ${z.aktiv + 1}</h3><button class="aendern" data-weg>Menü ${z.aktiv + 1} entfernen</button>`;
-    $("m1").textContent = !m.length ? "Null Tacos? Das nimmt El Hambre persönlich. Besänftige ihn mit drei Tacos." : fehlt ? `Es fehlen noch ${zahl(fehlt, "Taco", "Tacos")}.` : meldung || "Die Schale ist voll. Ein neuer Taco ersetzt einen anderen.";
+    $("m1").textContent = !m.length ? Taco.GAESTE[m.gast || 0].text : fehlt ? `Es fehlen noch ${zahl(fehlt, "Taco", "Tacos")}.` : meldung || "Die Schale ist voll. Ein neuer Taco ersetzt einen anderen.";
     $("koriander").checked = !z.koriander;
     $("mehrweg").checked = z.mehrweg;
     $("g-zahl").textContent = z.getraenke;
@@ -133,6 +133,13 @@
     if (n > 1 || s.getBoundingClientRect().top < 0) s.scrollIntoView({ block: s.getBoundingClientRect().height > innerHeight ? "start" : "nearest" });
   }
 
+  /* Jede leere Schale bekommt einen anderen Gast, der bleibt, bis sie wieder gefüllt wird. */
+  function einladen(m) {
+    const da = z.menues.filter(x => x !== m && !x.length).map(x => x.gast);
+    const frei = Taco.GAESTE.findIndex((_, i) => !da.includes(i));
+    m.gast = frei < 0 ? 0 : frei;
+  }
+
   function dazu(id) {
     const m = z.menues[z.aktiv];
     meldung = "";
@@ -149,7 +156,7 @@
     const d = b.dataset, m = z.menues[z.aktiv];
     let fokus = null;
     if (d.dazu) { dazu(d.dazu); fokus = `[data-dazu=${d.dazu}]`; }
-    else if (d.minus) { m.splice(m.lastIndexOf(d.minus), 1); meldung = ""; geradeLeer = !m.length; fokus = `[data-minus=${d.minus}]`; }
+    else if (d.minus) { m.splice(m.lastIndexOf(d.minus), 1); meldung = ""; geradeLeer = !m.length; if (geradeLeer) einladen(m); fokus = `[data-minus=${d.minus}]`; }
     else if (d.menue) { z.aktiv = +d.menue; meldung = ""; fokus = `#${b.closest("[id]").id} [data-menue="${d.menue}"]`; }
     else if ("plus" in d) { z.menues.push(neuesMenue()); z.aktiv = z.menues.length - 1; meldung = ""; fokus = `#reiter [data-menue="${z.aktiv}"]`; }
     else if ("weg" in d) { z.menues.splice(z.aktiv, 1); z.aktiv = Math.max(0, z.aktiv - 1); meldung = ""; fokus = "[data-plus]"; }

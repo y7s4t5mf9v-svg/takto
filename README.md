@@ -15,7 +15,7 @@ Bestellwebsite für den geplanten Taco-Take-away TAKTO in Zürich. Prototyp aus 
 
 Preise, Slots, Füllungen und Kontaktdaten stehen in `assets/config.js`. Die Regeln für Slots und Preise sind in `assets/slots.js`.
 
-Nach Änderungen an Dateien in `assets/` die Nummer in `?v=4` in beiden HTML-Seiten erhöhen, damit Browser die neue Version laden.
+Nach Änderungen an Dateien in `assets/` die Nummer in `?v=5` in beiden HTML-Seiten erhöhen, damit Browser die neue Version laden.
 
 Tests: `node --test tests/slots.test.js`
 
