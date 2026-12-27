@@ -164,11 +164,11 @@ ${blase("¿Cero tacos?")}`;
 
   /* Wer erscheint, entscheidet der Zufall (siehe einladen in app.js). */
   const GAESTE = [
-    { bild: ringer, haut: H, titel: "ein Wrestler, der böse schaut", text: "Null Tacos? Das nimmt El Hambre persönlich. Drei Tacos, oder er steigt in den Ring." },
-    { bild: abuela, haut: "#d39a6c", titel: "eine Grossmutter mit Kochlöffel", text: "«Hast du schon gegessen?» Die Abuela kennt darauf nur eine richtige Antwort, und die lautet drei Tacos." },
-    { bild: vaquero, haut: "#b5784a", titel: "ein wortkarger Cowboy mit hellem Hut und Schnauz", text: "«Was willst du?» Der Vaquero ist drei Tage geritten. Sicher nicht für eine leere Schale." },
-    { bild: catrin, haut: "#fbf8ee", titel: "ein elegantes Skelett mit Zylinder und Blumen", text: "«Willst du so enden wie ich?» Der Catrín wollte auch nur kurz irgendwo anstehen." },
-    { bild: mariachi, haut: "#cf9866", titel: "ein trauriger Mariachi mit Trompete", text: "Der Mariachi spielt ein Trauerlied für deine leere Schale. Es hat vierzehn Strophen." }
+    { bild: ringer, haut: H, titel: "ein Wrestler, der böse schaut", text: "El Hambre se lo toma personal. Tres tacos, o se sube al ring." },
+    { bild: abuela, haut: "#d39a6c", titel: "eine Grossmutter mit Kochlöffel", text: "Para la abuela solo hay una respuesta correcta: tres tacos." },
+    { bild: vaquero, haut: "#b5784a", titel: "ein wortkarger Cowboy mit hellem Hut und Schnauz", text: "El vaquero cabalgó tres días. Y no fue por un plato vacío." },
+    { bild: catrin, haut: "#fbf8ee", titel: "ein elegantes Skelett mit Zylinder und Blumen", text: "El Catrín también dijo: «Nomás hago una fila rapidita»." },
+    { bild: mariachi, haut: "#cf9866", titel: "ein trauriger Mariachi mit Trompete", text: "El mariachi le canta a tu plato vacío. Son catorce estrofas." }
   ];
   const faust = (x, H) => `<path d="M${x - 46} 268V230Q${x - 46} 212 ${x - 28} 212H${x + 28}Q${x + 46} 212 ${x + 46} 230V268Q${x + 46} 282 ${x + 32} 282H${x - 32}Q${x - 46} 282 ${x - 46} 268Z" fill="${H}" ${L}/><path d="M${x - 23} 244V280M${x} 244V280M${x + 23} 244V280" stroke="#1d1d24" stroke-width="6" stroke-linecap="round"/>`;
 

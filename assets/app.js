@@ -55,6 +55,7 @@
       (n < cfg.maxMenues ? `<button class="dazu" data-plus>+ Weiteres Menü</button>` : "");
     $("fuer").hidden = n < 2;
     $("fuer").innerHTML = `<h3>Drei Tacos für Menü ${z.aktiv + 1}</h3><button class="aendern" data-weg>Menü ${z.aktiv + 1} entfernen</button>`;
+    $("m1").lang = m.length ? "de-CH" : "es-MX";
     $("m1").textContent = !m.length ? Taco.GAESTE[m.gast || 0].text : fehlt ? `Es fehlen noch ${zahl(fehlt, "Taco", "Tacos")}.` : meldung || "Die Schale ist voll. Ein neuer Taco ersetzt einen anderen.";
     $("koriander").checked = !z.koriander;
     $("mehrweg").checked = z.mehrweg;
