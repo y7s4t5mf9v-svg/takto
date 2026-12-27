@@ -63,21 +63,41 @@
 
   const MITTE = [205, 400, 595], KIPP = [-4, 1, 5];
 
+  /* El Hambre: erscheint, wenn eine Schale ganz leer ist. Eigene Figur. */
+  const L = `stroke="#1d1d24" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"`, H = "#c9875a";
+  const ringer = `
+    <path d="M160 384C130 270 170 206 270 190L330 160H470L530 190C630 206 670 270 640 384Z" fill="${H}" ${L}/>
+    <path d="M400 236V300M276 244Q336 286 398 244M524 244Q464 286 402 244M214 262Q206 310 222 340M586 262Q594 310 578 340" fill="none" stroke="#8d5530" stroke-width="7" stroke-linecap="round"/>
+    <path d="M322 176Q400 224 478 176L466 134H334Z" fill="#d6006c" ${L}/>
+    <path d="M304 60C300-52 500-52 496 60 500 118 470 178 400 180 330 178 300 118 304 60Z" fill="#d6006c" ${L}/>
+    <path d="M362-6C362-52 438-52 438-6Z" fill="#ffd262" stroke="#1d1d24" stroke-width="5"/><path d="M364-20 350-32M382-36 376-52M400-40V-56M418-36 424-52M436-20 450-32" stroke="#ffd262" stroke-width="6" stroke-linecap="round"/>
+    <path d="M312 26 392 64Q392 98 356 96 316 92 312 26ZM488 26 408 64Q408 98 444 96 484 92 488 26Z" fill="#ffd262" ${L}/>
+    <path d="M328 48 382 71Q380 86 358 85 334 82 328 48ZM472 48 418 71Q420 86 442 85 466 82 472 48Z" fill="#fff" stroke="#1d1d24" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="364" cy="74" r="7" fill="#1d1d24"/><circle cx="436" cy="74" r="7" fill="#1d1d24"/>
+    <path d="M388 28 396 48M412 28 404 48" stroke="#1d1d24" stroke-width="6" stroke-linecap="round"/>
+    <path d="M390 104Q400 112 410 104" fill="none" ${L}/>
+    <path d="M346 154C348 116 376 122 400 122 424 122 452 116 454 154 436 142 364 142 346 154Z" fill="#ffd262" ${L}/>
+    <path d="M364 141C370 128 430 128 436 141 420 134 380 134 364 141Z" fill="#fff" stroke="#1d1d24" stroke-width="4"/><path d="M382 130V136M400 129V135M418 130V136" stroke="#1d1d24" stroke-width="3"/>
+    <g transform="translate(20 -34)"><path d="M12 10H236Q250 10 250 24V70Q250 84 236 84H226L268 112 184 84H12Q-2 84-2 70V24Q-2 10 12 10Z" fill="#fff" ${L}/><text x="124" y="60" text-anchor="middle" font-family="Onest, sans-serif" font-weight="800" font-size="34" fill="#1d1d24">¿Cero tacos?</text></g>`;
+  const faust = x => `<path d="M${x - 46} 268V230Q${x - 46} 212 ${x - 28} 212H${x + 28}Q${x + 46} 212 ${x + 46} 230V268Q${x + 46} 282 ${x + 32} 282H${x - 32}Q${x - 46} 282 ${x - 46} 268Z" fill="${H}" ${L}/><path d="M${x - 23} 244V280M${x} 244V280M${x + 23} 244V280" stroke="#1d1d24" stroke-width="6" stroke-linecap="round"/>`;
+
   /* arten: Liste mit 0 bis 3 Füllungen. neu: Index des Tacos, der gerade dazukam. */
   function schale(arten, o) {
     o = o || {};
     let g = "";
-    [0, 2, 1].forEach(i => {
+    const leer = !arten.length;
+    if (leer) g = `<g class="${o.steigt ? "steigt" : ""}">${ringer}</g>`;
+    else [0, 2, 1].forEach(i => {
       const pos = `translate(${MITTE[i]} ${i === 1 ? 262 : 248}) rotate(${KIPP[i]})`;
       g += arten[i]
         ? `<g transform="${pos}"><g class="${o.neu === i ? "faellt" : ""}">${taco(arten[i], i + 1, o.koriander !== false)}</g></g>`
         : `<path transform="${pos}" d="M-125 6C-125-188 125-188 125 6Z" fill="none" stroke="#b9b9c2" stroke-width="2.5" stroke-dasharray="3 9" stroke-linecap="round"/>`;
     });
-    return `<svg viewBox="0 0 800 440" role="img" aria-label="${o.titel || "Kartonschale mit drei Tacos"}">${defs}
+    return `<svg viewBox="0 ${leer ? "-60 800 500" : "0 800 440"}" role="img" aria-label="${o.titel || "Kartonschale mit drei Tacos"}">${defs}
       <ellipse cx="400" cy="402" rx="310" ry="13" fill="#1d1d24" opacity=".3" filter="url(#boden)"/>
       <path d="M62 236H738L722 262H78Z" fill="#cfcfd8"/>${g}
       <path d="M44 250Q44 242 52 242H748Q756 242 756 250L728 392Q726 404 713 404H87Q74 404 72 392Z" fill="url(#karton)"/>
-      <path d="M44 250Q44 242 52 242H748Q756 242 756 250" fill="none" stroke="#fff" stroke-width="3"/></svg>`;
+      <path d="M44 250Q44 242 52 242H748Q756 242 756 250" fill="none" stroke="#fff" stroke-width="3"/>${leer ? faust(170) + faust(630) : ""}</svg>`;
   }
   root.Taco = { schale, taco, defs };
 })(window);

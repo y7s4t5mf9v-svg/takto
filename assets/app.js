@@ -3,7 +3,7 @@
   const cfg = TAKTO, chf = n => "CHF " + n.toFixed(2);
   const neuesMenue = () => cfg.fuellungen.map(f => f.id);
   const leer = () => ({ schritt: 1, menues: [neuesMenue()], aktiv: 0, koriander: true, mehrweg: false, getraenke: 0, tag: null, min: null, name: "", fertig: false });
-  let z = leer(), neuerTaco = null, meldung = "";
+  let z = leer(), neuerTaco = null, meldung = "", geradeLeer = false;
 
   const name = id => cfg.fuellungen.find(f => f.id === id).name;
   const zahl = (n, e, m) => `${n} ${n === 1 ? e : m}`;
@@ -18,20 +18,25 @@
     return tage;
   }
 
+  const inhalt = m => cfg.fuellungen.map(f => [m.filter(y => y === f.id).length, f.name]).filter(p => p[0]).map(p => p.join(" × ")).join(", ");
+  const esc = s => s.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+
+  /* Jedes Menü hat seine eigene Schale mit drei Tacos. */
   function buehne() {
-    const m = z.menues[z.aktiv];
-    $("schale").innerHTML = Taco.schale(m, {
-      koriander: z.koriander, neu: neuerTaco,
-      titel: m.length ? "Schale mit " + m.map(name).join(", ") : "Leere Schale"
-    });
-    neuerTaco = null;
-    $("et-name").textContent = z.name.trim() || "Dein Name";
-    $("et-zeit").textContent = z.min == null ? "Deine Zeit" : Slots.zeit(z.min);
-    const n = z.menues.length;
-    $("reiter").innerHTML = (n > 1 ? z.menues.map((_, i) => `<button data-menue="${i}" aria-pressed="${i === z.aktiv}">Menü ${i + 1}</button>`).join("") : "") +
-      (z.schritt === 1 && !z.fertig ? (n < cfg.maxMenues ? `<button data-plus>Weiteres Menü</button>` : "") +
-      (n > 1 ? `<button data-weg>Menü ${z.aktiv + 1} entfernen</button>` : "") : "");
-    $("summe-text").textContent = zahl(n, "Menü", "Menüs") + (z.getraenke ? ", " + zahl(z.getraenke, "Getränk", "Getränke") : "");
+    const n = z.menues.length, mehrere = n > 1, waehlbar = mehrere && z.schritt === 1 && !z.fertig;
+    const wer = esc(z.name.trim() || "Dein Name"), wann = z.min == null ? "Deine Zeit" : Slots.zeit(z.min);
+    $("schalen").classList.toggle("mehrere", mehrere);
+    $("schalen").innerHTML = z.menues.map((m, i) => {
+      const teller = `<span class="teller">${Taco.schale(m, {
+        koriander: z.koriander, neu: i === z.aktiv ? neuerTaco : null, steigt: i === z.aktiv && geradeLeer,
+        titel: m.length ? "Schale mit " + inhalt(m) : "Leere Schale, dahinter ein Wrestler, der böse schaut"
+      })}<span class="etikett" aria-hidden="true"><span>${wer}</span><span>${wann}</span></span></span>`;
+      if (!mehrere) return teller;
+      const art = waehlbar ? `button data-menue="${i}" aria-pressed="${i === z.aktiv}"` : "div";
+      return `<${art} class="karte">${teller}<strong>Menü ${i + 1}<span class="${m.length < 3 ? "fehlt" : ""}">${m.length} von 3 Tacos</span></strong><small>${inhalt(m) || "Noch leer"}</small></${art.split(" ")[0]}>`;
+    }).join("");
+    neuerTaco = null; geradeLeer = false;
+    $("summe-text").textContent = zahl(n, "Menü", "Menüs") + " mit " + zahl(z.menues.flat().length, "Taco", "Tacos") + (z.getraenke ? ", " + zahl(z.getraenke, "Getränk", "Getränke") : "");
     $("summe-preis").textContent = (z.min == null ? "ab " : "") + chf(Slots.total(cfg, n, z.getraenke, z.min));
   }
 
@@ -44,7 +49,12 @@
         <button data-dazu="${f.id}" aria-label="Ein Taco ${f.name} mehr" ${n < 3 ? "" : "disabled"}>+</button></div></div>`;
     }).join("");
     const fehlt = 3 - m.length;
-    $("m1").textContent = fehlt ? `Es fehlen noch ${zahl(fehlt, "Taco", "Tacos")}.` : meldung || "Die Schale ist voll. Ein neuer Taco ersetzt einen anderen.";
+    const n = z.menues.length;
+    $("reiter").innerHTML = (n > 1 ? z.menues.map((_, i) => `<button data-menue="${i}" aria-pressed="${i === z.aktiv}">Menü ${i + 1}</button>`).join("") : "") +
+      (n < cfg.maxMenues ? `<button class="dazu" data-plus>+ Weiteres Menü</button>` : "");
+    $("fuer").hidden = n < 2;
+    $("fuer").innerHTML = `<h3>Drei Tacos für Menü ${z.aktiv + 1}</h3><button class="aendern" data-weg>Menü ${z.aktiv + 1} entfernen</button>`;
+    $("m1").textContent = !m.length ? "Null Tacos? Das nimmt El Hambre persönlich. Besänftige ihn mit drei Tacos." : fehlt ? `Es fehlen noch ${zahl(fehlt, "Taco", "Tacos")}.` : meldung || "Die Schale ist voll. Ein neuer Taco ersetzt einen anderen.";
     $("koriander").checked = !z.koriander;
     $("mehrweg").checked = z.mehrweg;
     $("g-zahl").textContent = z.getraenke;
@@ -53,8 +63,8 @@
     const offen = z.menues.findIndex(x => x.length < 3);
     $("weiter1").disabled = !voll();
     $("weiter1").textContent = voll() ? "Weiter zur Abholzeit" : z.menues.length > 1 ? `Menü ${offen + 1} braucht drei Tacos` : "Wähle drei Tacos";
-    $("k1").textContent = z.menues.map(x => cfg.fuellungen.map(f => [x.filter(y => y === f.id).length, f.name]).filter(p => p[0]).map(p => p.join(" × ")).join(", ")).join(" / ") +
-      (z.koriander ? "" : ", ohne Koriander") + (z.mehrweg ? ", Mehrwegschale" : "");
+    $("k1").textContent = [...z.menues.map((x, i) => (n > 1 ? `Menü ${i + 1}: ` : "") + inhalt(x)),
+      ...(z.koriander ? [] : ["Ohne Koriander"]), ...(z.mehrweg ? ["Mehrwegschale"] : [])].join("\n");
   }
 
   function schritt2() {
@@ -93,7 +103,7 @@
       [u(0), "Dein Slot beginnt. Deine Schale kommt ins Abholregal."],
       [u(15), "So lange warten deine Tacos auf dich."]
     ].map(([t, x]) => `<li><b>${t}</b><span>${x}</span></li>`).join("");
-    $("danke-text").textContent = $("k2").textContent + ". " + $("k1").textContent + ".";
+    $("danke-text").textContent = $("k2").textContent + "\n" + $("k1").textContent;
   }
 
   function zeichne() {
@@ -139,9 +149,9 @@
     const d = b.dataset, m = z.menues[z.aktiv];
     let fokus = null;
     if (d.dazu) { dazu(d.dazu); fokus = `[data-dazu=${d.dazu}]`; }
-    else if (d.minus) { m.splice(m.lastIndexOf(d.minus), 1); meldung = ""; fokus = `[data-minus=${d.minus}]`; }
-    else if (d.menue) { z.aktiv = +d.menue; meldung = ""; fokus = `[data-menue="${d.menue}"]`; }
-    else if ("plus" in d) { z.menues.push(neuesMenue()); z.aktiv = z.menues.length - 1; meldung = ""; fokus = `[data-menue="${z.aktiv}"]`; }
+    else if (d.minus) { m.splice(m.lastIndexOf(d.minus), 1); meldung = ""; geradeLeer = !m.length; fokus = `[data-minus=${d.minus}]`; }
+    else if (d.menue) { z.aktiv = +d.menue; meldung = ""; fokus = `#${b.closest("[id]").id} [data-menue="${d.menue}"]`; }
+    else if ("plus" in d) { z.menues.push(neuesMenue()); z.aktiv = z.menues.length - 1; meldung = ""; fokus = `#reiter [data-menue="${z.aktiv}"]`; }
     else if ("weg" in d) { z.menues.splice(z.aktiv, 1); z.aktiv = Math.max(0, z.aktiv - 1); meldung = ""; fokus = "[data-plus]"; }
     else if (b.id === "g-plus") z.getraenke++;
     else if (b.id === "g-minus") z.getraenke--;

@@ -28,11 +28,7 @@
 
   <div class="bestellen">
     <section class="buehne" aria-label="Deine Bestellung">
-      <div class="teller">
-        <div id="schale"></div>
-        <div class="etikett" aria-hidden="true"><span id="et-name"></span><span id="et-zeit"></span></div>
-      </div>
-      <div class="reiter" id="reiter"></div>
+      <div class="schalen" id="schalen"></div>
       <div class="summe"><span id="summe-text"></span><strong id="summe-preis"></strong></div>
     </section>
 
@@ -41,6 +37,8 @@
         <div class="schritt-kopf"><span class="nr">1</span><h2 tabindex="-1">Welche Tacos?</h2><button class="aendern" data-zu="1">Ändern<span class="nur-vorlesen"> der Tacos</span></button></div>
         <p class="kurz" id="k1"></p>
         <div class="inhalt">
+          <div class="reiter" id="reiter" role="group" aria-label="Menüs"></div>
+          <div class="fuer" id="fuer"></div>
           <div id="fuellungen"></div>
           <p class="meldung" id="m1" role="status"></p>
           <p class="leise">Salsa, Zwiebeln, Koriander und Limette sind dabei.</p>
