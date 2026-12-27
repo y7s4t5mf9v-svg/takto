@@ -26,6 +26,7 @@
     const n = z.menues.length, mehrere = n > 1, waehlbar = mehrere && z.schritt === 1 && !z.fertig;
     const wer = esc(z.name.trim() || "Dein Name"), wann = z.min == null ? "Deine Zeit" : Slots.zeit(z.min);
     $("schalen").classList.toggle("mehrere", mehrere);
+    $("schalen").classList.toggle("viele", n > 2);
     $("schalen").innerHTML = z.menues.map((m, i) => {
       const teller = `<span class="teller">${Taco.schale(m, {
         koriander: z.koriander, neu: i === z.aktiv ? neuerTaco : null, steigt: i === z.aktiv && geradeLeer, gast: m.gast,
@@ -33,7 +34,7 @@
       })}<span class="etikett" aria-hidden="true"><span>${wer}</span><span>${wann}</span></span></span>`;
       if (!mehrere) return teller;
       const art = waehlbar ? `button data-menue="${i}" aria-pressed="${i === z.aktiv}"` : "div";
-      return `<${art} class="karte">${teller}<strong>Menü ${i + 1}<span class="${m.length < 3 ? "fehlt" : ""}">${m.length} von 3 Tacos</span></strong><small>${inhalt(m) || "Noch leer"}</small></${art.split(" ")[0]}>`;
+      return `<${art} class="karte">${teller}<strong>Menü ${i + 1}<span class="${m.length < 3 ? "fehlt" : ""}">${m.length} von 3<i> Tacos</i></span></strong><small>${inhalt(m) || "Noch leer"}</small></${art.split(" ")[0]}>`;
     }).join("");
     neuerTaco = null; geradeLeer = false;
     $("summe-text").textContent = zahl(n, "Menü", "Menüs") + " mit " + zahl(z.menues.flat().length, "Taco", "Tacos") + (z.getraenke ? ", " + zahl(z.getraenke, "Getränk", "Getränke") : "");
@@ -120,6 +121,8 @@
       if (a) a.hidden = !fertig;
       if (k) k.hidden = !fertig;
     });
+    /* Auf dem Handy bleibt die Schale beim Zusammenstellen oben sichtbar. */
+    document.querySelector(".buehne").classList.toggle("klebt", z.schritt === 1 && !z.fertig);
     $("ablauf").hidden = z.fertig;
     $("danke").hidden = !z.fertig;
     if (z.fertig) danke();
@@ -129,6 +132,10 @@
     z.schritt = n; zeichne();
     if (z.schritt !== n) return;
     const s = $("s" + n);
+    if (n === 1 && matchMedia("(max-width: 640px)").matches) {
+      s.querySelector("h2").focus({ preventScroll: true });
+      return document.querySelector(".bestellen").scrollIntoView();
+    }
     s.querySelector("h2").focus({ preventScroll: true });
     if (n > 1 || s.getBoundingClientRect().top < 0) s.scrollIntoView({ block: s.getBoundingClientRect().height > innerHeight ? "start" : "nearest" });
   }
@@ -187,9 +194,14 @@
     if (!ok) return feld.focus();
     /* Hier wird später der Zahlungsanbieter angebunden. */
     if (!slotGut()) return gehe(2);
-    z.fertig = true; zeichne();
-    $("danke-titel").focus({ preventScroll: true });
-    $("danke").scrollIntoView({ block: "nearest" });
+    if (document.querySelector(".pinata")) return;
+    document.activeElement.blur();
+    Pinata.spiel(`Danke, ${z.name.trim()}!`, () => {
+      z.fertig = true; zeichne();
+      $("danke-titel").focus({ preventScroll: true });
+      const oben = matchMedia("(max-width: 960px)").matches ? document.querySelector(".buehne") : $("danke");
+      oben.scrollIntoView({ block: oben === $("danke") ? "nearest" : "start" });
+    });
   };
   zeichne();
 }
